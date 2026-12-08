@@ -1,0 +1,5 @@
+regorus>=0.15
+PyJWT>=2.8
+pytest>=8
+# Pour la démo avec un vrai LLM uniquement :
+google-genai>=1.0

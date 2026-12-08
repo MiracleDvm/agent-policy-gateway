@@ -1,0 +1,18 @@
+[project]
+name = "agent-policy-gateway"
+version = "0.1.0"
+description = "Prototype de passerelle de politiques pour agents IA : identité, Rego, escalade humaine, journal chaîné."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Vignon Miracle DOSSOU" }]
+dependencies = ["regorus>=0.15", "PyJWT>=2.8"]
+
+[project.optional-dependencies]
+demo = ["google-genai>=1.0"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["agent_gateway", "bench", "demo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
