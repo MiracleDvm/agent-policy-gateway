@@ -1,0 +1,17 @@
+name: Feature or scenario request
+description: Propose a new feature, attack scenario or language.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The feature, the attack scenario (with its OWASP category), or the language and who could validate translations.
+    validations:
+      required: true

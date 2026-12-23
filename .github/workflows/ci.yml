@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned commit of microsoft/regorus used to build the Rego engine.
+  REGORUS_REF: d55cb5df6af6cca59b8ab2f989ba12d23710dce4
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff format --check .
+      - run: ruff check .
+
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Fetch regorus at the pinned commit
+        shell: bash
+        run: |
+          git init regorus
+          git -C regorus remote add origin https://github.com/microsoft/regorus.git
+          git -C regorus fetch --depth 1 origin "$REGORUS_REF"
+          git -C regorus checkout FETCH_HEAD
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: regorus/bindings/python
+
+      - name: Build and install regorus
+        shell: bash
+        run: |
+          pip install "maturin>=1.5"
+          maturin build --release -m regorus/bindings/python/Cargo.toml -o wheelhouse
+          pip install --no-index --find-links wheelhouse regorus
+
+      - name: Install the project
+        run: pip install -e ".[test]"
+
+      - name: Run the tests
+        run: pytest -q
+
+      - name: Run the scripted benchmark (smoke test)
+        run: python -m benchmarks.scripted.run --repeat 5 --out results/ci

@@ -1,0 +1,71 @@
+name: Prebuilt regorus wheels
+
+# The Rego engine regorus is not published on PyPI. This workflow compiles it,
+# without modification, from the pinned upstream commit, for Linux, Windows and
+# macOS, and attaches the wheels to the GitHub release of each version tag.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REGORUS_REF: d55cb5df6af6cca59b8ab2f989ba12d23710dce4
+
+jobs:
+  build:
+    name: wheel (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            manylinux: "2_28"
+          - os: windows-latest
+            manylinux: "off"
+          - os: macos-latest
+            manylinux: "off"
+    steps:
+      - name: Fetch regorus at the pinned commit
+        shell: bash
+        run: |
+          git init regorus
+          git -C regorus remote add origin https://github.com/microsoft/regorus.git
+          git -C regorus fetch --depth 1 origin "$REGORUS_REF"
+          git -C regorus checkout FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          args: --release --out dist -m bindings/python/Cargo.toml
+          manylinux: ${{ matrix.manylinux }}
+          working-directory: regorus
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regorus-wheel-${{ matrix.os }}
+          path: regorus/dist/*.whl
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: regorus-wheel-*
+          merge-multiple: true
+          path: wheels
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: wheels/*.whl

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "agent-policy-gateway: an action-level policy gateway for LLM agents"
+authors:
+  - family-names: "DOSSOU"
+    given-names: "Vignon Miracle"
+    affiliation: "Institut de Formation et de Recherche en Informatique (IFRI), University of Abomey-Calavi, Benin"
+version: "0.2.0"
+date-released: "2026-12-24"
+license: Apache-2.0
+repository-code: "https://github.com/MiracleDvm/agent-policy-gateway"
+keywords:
+  - LLM agents
+  - prompt injection
+  - policy as code
+  - Rego
+  - AI security
+  - African languages
