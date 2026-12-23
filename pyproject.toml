@@ -27,7 +27,7 @@ dependencies = ["PyJWT>=2.8"]
 
 [project.optional-dependencies]
 gemini = ["google-genai>=1.0"]
-analysis = ["matplotlib>=3.8"]
+analysis = ["matplotlib>=3.10.9"]
 test = ["pytest>=8"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
