@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-policy-gateway"
+version = "0.2.0"
+description = "An action-level policy gateway for LLM agents: identity, Rego rules, human escalation and a hash-chained audit log."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Vignon Miracle DOSSOU" }]
+keywords = ["llm-agents", "prompt-injection", "policy-as-code", "rego", "ai-security",
+            "agent-security", "african-languages"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# The Rego engine 'regorus' is required but is not published on PyPI.
+# Install it first: see docs/installation.md.
+dependencies = ["PyJWT>=2.8"]
+
+[project.optional-dependencies]
+gemini = ["google-genai>=1.0"]
+analysis = ["matplotlib>=3.8"]
+test = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/MiracleDvm/agent-policy-gateway"
+Issues = "https://github.com/MiracleDvm/agent-policy-gateway/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_policy_gateway = ["policies/*.rego"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/scripted/run.py" = ["E501"]

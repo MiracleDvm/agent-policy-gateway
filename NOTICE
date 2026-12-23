@@ -1,0 +1,16 @@
+agent-policy-gateway
+Copyright 2026 Vignon Miracle DOSSOU
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software
+--------------------
+The prebuilt wheels of the Rego engine "regorus" that this project may attach
+to its GitHub Releases are compiled, without modification, from the source code
+of microsoft/regorus (https://github.com/microsoft/regorus), Copyright (c)
+Microsoft Corporation, licensed under the MIT License. Its full license text,
+including the notices for code derived from Go's standard library, is in
+licenses/regorus-LICENSE.txt.
+
+Python dependencies (PyJWT, google-genai, matplotlib, pytest, ruff) are
+installed separately by the user and keep their own licenses.
