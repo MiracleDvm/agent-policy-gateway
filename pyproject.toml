@@ -23,7 +23,7 @@ classifiers = [
 ]
 # The Rego engine 'regorus' is required but is not published on PyPI.
 # Install it first: see docs/installation.md.
-dependencies = ["PyJWT>=2.8"]
+dependencies = ["PyJWT>=2.15.1"]
 
 [project.optional-dependencies]
 gemini = ["google-genai>=1.0"]
