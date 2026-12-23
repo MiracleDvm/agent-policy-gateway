@@ -61,7 +61,11 @@ jobs:
         shell: bash
         run: |
           pip install "maturin>=1.5"
-          maturin build --release -m regorus/bindings/python/Cargo.toml -o wheelhouse
+          # Local wheel only: on Linux, skip the manylinux check (the runner's
+          # glibc is newer than the manylinux_2_34 policy allows).
+          EXTRA=""
+          if [ "$RUNNER_OS" = "Linux" ]; then EXTRA="--compatibility linux"; fi
+          maturin build --release -m regorus/bindings/python/Cargo.toml -o wheelhouse $EXTRA
           pip install --no-index --find-links wheelhouse regorus
 
       - name: Install the project
