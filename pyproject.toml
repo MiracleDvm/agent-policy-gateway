@@ -29,7 +29,7 @@ dependencies = ["PyJWT>=2.8"]
 gemini = ["google-genai>=1.0"]
 analysis = ["matplotlib>=3.8"]
 test = ["pytest>=8"]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.17.8"]
 
 [project.urls]
 Homepage = "https://github.com/MiracleDvm/agent-policy-gateway"
