@@ -38,7 +38,7 @@ jobs:
           git -C regorus fetch --depth 1 origin "$REGORUS_REF"
           git -C regorus checkout FETCH_HEAD
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
